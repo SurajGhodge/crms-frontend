@@ -105,3 +105,6 @@ axios.interceptors.request.use(
   },
   (error) => Promise.reject(error)
 );
+export const registerUser = async (userData) => {
+  return await axios.post(`${API_URL}/register`, userData);
+};

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { getAllLeads, deleteLead } from "../services/LeadService";
 import { useNavigate } from "react-router-dom";
 import UserHeader from "./headers/UserHeader";
-
+import { convertLeadToCustomer } from "../services/LeadService";
 function ShowLeads() {
   const [leads, setLeads] = useState([]);
   const navigate = useNavigate();
@@ -12,9 +12,16 @@ function ShowLeads() {
     fetchLeads();
   }, []);
 
-  const fetchLeads = () => {
+const fetchLeads = () => {
+    const loggedInEmail = localStorage.getItem("email"); // or decode from JWT
     getAllLeads()
-      .then((response) => setLeads(response.data))
+      .then((response) => {
+        // Filter only leads created by logged-in user
+        const userLeads = response.data.filter(
+          (lead) => lead.createdBy === loggedInEmail
+        );
+        setLeads(userLeads);
+      })
       .catch((error) => console.error("Error fetching leads:", error));
   };
 
@@ -25,6 +32,19 @@ function ShowLeads() {
         .catch((error) => console.error("Error deleting lead:", error));
     }
   };
+  
+
+const handleConvert = (leadId) => {
+  const company = prompt("Enter company name for this customer:");
+  if (company) {
+    convertLeadToCustomer(leadId, company)
+      .then(() => {
+        alert("Lead converted successfully!");
+        fetchLeads(); // refresh list
+      })
+      .catch((err) => console.error("Error converting lead:", err));
+  }
+};
 
   return (
     <>
@@ -68,11 +88,17 @@ function ShowLeads() {
                       ✏️ Edit
                     </button>
                     <button
-                      className="btn btn-danger btn-sm"
+                      className="btn btn-danger btn-sm me-2"
                       onClick={() => handleDelete(lead.id)}
                     >
                       🗑️ Delete
                     </button>
+                    <button
+  className="btn btn-warning btn-sm me-2"
+  onClick={() => handleConvert(lead.id)}
+>
+  🔄 Convert
+</button>
                   </td>
                 </tr>
               ))

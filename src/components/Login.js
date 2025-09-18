@@ -12,6 +12,7 @@ const Login = () => {
   e.preventDefault();
   try {
     await login({ email, password });
+    localStorage.setItem("email", email);
     const role = getRole();
     console.log(role)
 

@@ -16,6 +16,11 @@ import DashboardAdmin from "./components/dashboards/DashboardAdmin";
 import AdminHeader from "./components/headers/AdminHeader";
 import ShowCustomers from "./components/ShowCustomers";
 import EditCustomer from "./components/EditCustomer";
+import ManageUsers from "./components/ManageUsers";
+import AddUser from "./components/AddUser";
+import EditUser from "./components/EditUser";
+import ViewLeadAdmin from "./components/ViewLeadAdmin";
+import ViewCustomerAdmin from "./components/ViewCustomerAdmin";
 function App() {
   return (
     <Router>
@@ -51,6 +56,11 @@ function App() {
          <Route path="/customers/add" element={<><UserHeader/><AddCustomer/></>}/>
          <Route path="/customers/all-customer" element={<ShowCustomers/>}/>
          <Route path="/customers/edit/:id" element={<EditCustomer/>}/>
+         <Route path="/users" element={<ManageUsers />} />
+          <Route path="/users/add" element={<AddUser />} />
+          <Route path="/users/edit/:id" element={<EditUser />} />
+          <Route path="/leads/view-admin" element={<ViewLeadAdmin />} />
+          <Route path="/customers/view-admin" element={<ViewCustomerAdmin />} />
       </Routes>
     </Router>
   );

@@ -20,3 +20,6 @@ export const updateLead = (id, lead) => {
 export const deleteLead = (id) => {
   return API.delete(`/api/leads/${id}`);
 };
+export const convertLeadToCustomer = (leadId, company) => {
+  return API.post(`/api/leads/${leadId}/convert?company=${company}`);
+};

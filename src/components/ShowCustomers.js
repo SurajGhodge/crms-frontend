@@ -1,4 +1,3 @@
-// src/components/ShowCustomers.js
 import React, { useEffect, useState } from "react";
 import { getAllCustomers, deleteCustomer } from "../services/CustomerService";
 import { useNavigate } from "react-router-dom";
@@ -14,8 +13,15 @@ function ShowCustomers() {
   }, []);
 
   const fetchCustomers = () => {
+    const loggedInEmail = localStorage.getItem("email"); // ✅ get email
     getAllCustomers()
-      .then((response) => setCustomers(response.data))
+      .then((response) => {
+        // ✅ filter customers where createdBy matches logged-in user's email
+        const filtered = response.data.filter(
+          (c) => c.createdBy === loggedInEmail
+        );
+        setCustomers(filtered);
+      })
       .catch((error) => console.error("Error fetching customers:", error));
   };
 
@@ -32,7 +38,7 @@ function ShowCustomers() {
       <UserHeader />
       <div className="container mt-4">
         <div className="d-flex justify-content-between mb-3">
-          <h2>All Customers</h2>
+          <h2>Your Customers</h2>
           <button
             className="btn btn-success"
             onClick={() => navigate("/customers/add")}
