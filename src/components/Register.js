@@ -20,11 +20,11 @@ function Register() {
     e.preventDefault();
     try {
       await registerUser(formData);
-      setMessage("✅ Registered successfully!");
+      setMessage("Registered successfully!");
       setTimeout(() => navigate("/login"), 1500); // redirect to login
     } catch (error) {
       console.error("Error registering:", error);
-      setMessage("❌ Registration failed. Please try again.");
+      setMessage("Registration failed. Please try again.");
     }
   };
 
@@ -88,8 +88,12 @@ function Register() {
           <button type="submit" className="btn btn-success w-100">
             Register
           </button>
+           <div className="text-center"> <hr></hr>
+              Return to the home page?
+              <a href="/" className="text-decoration-none text-primary fw-bold">&nbsp;Home</a></div>
         </form>
       </div>
+     
     </div>
   );
 }

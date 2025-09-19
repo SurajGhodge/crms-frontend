@@ -38,25 +38,25 @@ const IndexPage = () => {
             <div className="row mt-5">
               <div className="col-md-3">
                 <div className="p-3 border rounded bg-white shadow-sm">
-                  <h5>📌 Lead Management</h5>
+                  <h5><i class="bi bi-pin-angle-fill"></i> Lead Management</h5>
                   <p className="small text-muted">Track and manage customer leads easily.</p>
                 </div>
               </div>
               <div className="col-md-3">
                 <div className="p-3 border rounded bg-white shadow-sm">
-                  <h5>📊 Dashboards</h5>
+                  <h5><i class="bi bi-file-bar-graph-fill text-secondary"></i> Dashboards</h5>
                   <p className="small text-muted">Separate User & Admin dashboards.</p>
                 </div>
               </div>
               <div className="col-md-3">
                 <div className="p-3 border rounded bg-white shadow-sm">
-                  <h5>🔒 Secure Login</h5>
+                  <h5><i class="bi bi-lock-fill text-success"></i>Secure Login</h5>
                   <p className="small text-muted">JWT authentication for safe access.</p>
                 </div>
               </div>
               <div className="col-md-3">
                 <div className="p-3 border rounded bg-white shadow-sm">
-                  <h5>⚡ Role-Based Access</h5>
+                  <h5><i class="bi bi-arrow-left-right text-warning"> </i>Role-Based Access</h5>
                   <p className="small text-muted">Admin & User roles with permissions.</p>
                 </div>
               </div>

@@ -33,7 +33,7 @@ function EditCustomer() {
     e.preventDefault();
     updateCustomer(id, customer)
       .then(() => {
-        alert("✅ Customer updated successfully!");
+        alert("Customer updated successfully!");
         navigate("/customers");
       })
       .catch((error) => console.error("Error updating customer:", error));

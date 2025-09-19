@@ -56,7 +56,7 @@ const handleConvert = (leadId) => {
             className="btn btn-success"
             onClick={() => navigate("/leads/add")}
           >
-            ➕ Add Lead
+             Add Lead
           </button>
         </div>
 
@@ -85,19 +85,19 @@ const handleConvert = (leadId) => {
                       className="btn btn-primary btn-sm me-2"
                       onClick={() => navigate(`/leads/edit/${lead.id}`)}
                     >
-                      ✏️ Edit
+                      <i class="bi bi-pen-fill "></i> Edit
                     </button>
                     <button
                       className="btn btn-danger btn-sm me-2"
                       onClick={() => handleDelete(lead.id)}
                     >
-                      🗑️ Delete
+                     <i class="bi bi-trash3-fill"></i>  Delete
                     </button>
                     <button
   className="btn btn-warning btn-sm me-2"
   onClick={() => handleConvert(lead.id)}
 >
-  🔄 Convert
+  <i class="bi bi-shuffle"></i> Convert
 </button>
                   </td>
                 </tr>

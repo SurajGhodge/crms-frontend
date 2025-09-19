@@ -13,10 +13,10 @@ function ShowCustomers() {
   }, []);
 
   const fetchCustomers = () => {
-    const loggedInEmail = localStorage.getItem("email"); // ✅ get email
+    const loggedInEmail = localStorage.getItem("email"); //  get email
     getAllCustomers()
       .then((response) => {
-        // ✅ filter customers where createdBy matches logged-in user's email
+        // filter customers where createdBy matches logged-in user's email
         const filtered = response.data.filter(
           (c) => c.createdBy === loggedInEmail
         );
@@ -43,7 +43,7 @@ function ShowCustomers() {
             className="btn btn-success"
             onClick={() => navigate("/customers/add")}
           >
-            ➕ Add Customer
+            Add
           </button>
         </div>
 
@@ -72,13 +72,13 @@ function ShowCustomers() {
                       className="btn btn-primary btn-sm me-2"
                       onClick={() => navigate(`/customers/edit/${customer.id}`)}
                     >
-                      ✏️ Edit
+                      <i class="bi bi-pen-fill "></i>  Edit
                     </button>
                     <button
                       className="btn btn-danger btn-sm"
                       onClick={() => handleDelete(customer.id)}
                     >
-                      🗑️ Delete
+                      <i class="bi bi-trash3-fill"></i> Delete
                     </button>
                   </td>
                 </tr>

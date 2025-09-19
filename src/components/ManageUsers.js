@@ -36,7 +36,7 @@ function ManageUsers() {
             className="btn btn-success"
             onClick={() => navigate("/users/add")}
           >
-            ➕ Add User
+            Add User
           </button>
         </div>
 
@@ -63,13 +63,13 @@ function ManageUsers() {
                       className="btn btn-primary btn-sm me-2"
                       onClick={() => navigate(`/users/edit/${user.id}`)}
                     >
-                      ✏️ Edit
+                      <i class="bi bi-pen-fill "></i> Edit
                     </button>
                     <button
                       className="btn btn-danger btn-sm"
                       onClick={() => handleDelete(user.id)}
                     >
-                      🗑️ Delete
+                      <i class="bi bi-trash3-fill"></i> Delete
                     </button>
                   </td>
                 </tr>

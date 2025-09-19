@@ -53,7 +53,10 @@ export const login = async (credentials) => {
 
   if (data?.token) {
     localStorage.setItem("token", data.token);
-
+      localStorage.setItem("role", data.role);
+    localStorage.setItem("userId", data.id);    // ✅ save id
+    localStorage.setItem("email", data.email);
+    localStorage.setItem("name", data.name);
     // prefer explicit role from backend if present
     let role = data.role;
 
@@ -108,3 +111,7 @@ axios.interceptors.request.use(
 export const registerUser = async (userData) => {
   return await axios.post(`${API_URL}/register`, userData);
 };
+export const updateUserProfile = (id, userData) => {
+  return axios.put(`${API_URL}/users/${id}`, userData, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  })};

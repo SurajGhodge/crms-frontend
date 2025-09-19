@@ -2,9 +2,6 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "./components/Login";
 import DashboardUser from "./components/dashboards/DashboardUser";
-
-//import PrivateRoute from "./routes/PrivateRoute";
-//import { getRole } from "./services/authService";
 import IndexPage from "./components/IndexPage";
 import Register from "./components/Register";
 import AddLead from "./components/AddLead";
@@ -21,49 +18,34 @@ import AddUser from "./components/AddUser";
 import EditUser from "./components/EditUser";
 import ViewLeadAdmin from "./components/ViewLeadAdmin";
 import ViewCustomerAdmin from "./components/ViewCustomerAdmin";
+import UserProfile from "./components/UserProfile";
+import EditProfile from "./components/EditProfile";
 function App() {
   return (
     <Router>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/dashboard-admin" element={
-                          <div>
-                            <AdminHeader/>
-                              <DashboardAdmin/>
-                            
-                          </div>  
-  }
-/>
-
-<Route
-  path="/dashboard-user"
-  element={
-    
-      <DashboardUser />
-    
-  }
-/>
-         <Route path="/" element={<IndexPage />} />   
-         <Route path="/register" element={<Register/>}  />
-         <Route path="/leads/add" element={<>
-                                              <UserHeader/><AddLead/>
-                                            </>}></Route>
-         <Route path="/leads/" element={<>
-                                            <ShowLeads/>
-                                   </>}></Route>
-
-         <Route path="/leads/edit/:id" element={<EditLead />} />
-         <Route path="/customers/add" element={<><UserHeader/><AddCustomer/></>}/>
-         <Route path="/customers/all-customer" element={<ShowCustomers/>}/>
-         <Route path="/customers/edit/:id" element={<EditCustomer/>}/>
-         <Route path="/users" element={<ManageUsers />} />
-          <Route path="/users/add" element={<AddUser />} />
-          <Route path="/users/edit/:id" element={<EditUser />} />
-          <Route path="/leads/view-admin" element={<ViewLeadAdmin />} />
-          <Route path="/customers/view-admin" element={<ViewCustomerAdmin />} />
+        <Route path="/dashboard-admin" element={<div><AdminHeader/><DashboardAdmin/></div>}/>
+        <Route path="/dashboard-user" element={<DashboardUser />}/>
+        <Route path="/" element={<IndexPage />} />   
+        <Route path="/register" element={<Register/>}  />
+        <Route path="/leads/add" element={<><UserHeader/><AddLead/></>}></Route>
+        <Route path="/leads/" element={<><ShowLeads/></>}></Route>
+        <Route path="/leads/edit/:id" element={<EditLead />} />
+        <Route path="/customers/add" element={<><UserHeader/><AddCustomer/></>}/>
+        <Route path="/admin/addcustomer" element={<><AdminHeader/><AddCustomer/></>}/>
+        
+        <Route path="/customers/all-customer" element={<ShowCustomers/>}/>
+        <Route path="/customers/edit/:id" element={<EditCustomer/>}/>
+        <Route path="/users" element={<ManageUsers />} />
+        <Route path="/users/add" element={<AddUser />} />
+        <Route path="/users/edit/:id" element={<EditUser />} />
+        <Route path="/leads/view-admin" element={<ViewLeadAdmin />} />
+        <Route path="/customers/view-admin" element={<ViewCustomerAdmin />} />
+        <Route path="/profile" element={<UserProfile/>} />
+        <Route path="/edit-profile" element={<EditProfile/>} />
       </Routes>
     </Router>
   );
 }
-
 export default App;

@@ -24,12 +24,12 @@ function AddUser() {
 
     addUser(user)
       .then(() => {
-        setMessage("✅ User added successfully!");
+        setMessage("User added successfully!");
         setTimeout(() => navigate("/users"), 1500); // Redirect after success
       })
       .catch((error) => {
         console.error("Error adding user:", error);
-        setMessage("❌ Failed to add user.");
+        setMessage("Failed to add user.");
       });
   };
 
@@ -98,7 +98,7 @@ function AddUser() {
             </div>
 
             <button type="submit" className="btn btn-primary w-100">
-              ➕ Add User
+               Add User
             </button>
           </form>
         </div>

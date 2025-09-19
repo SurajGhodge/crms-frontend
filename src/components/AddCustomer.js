@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-// ✅ Import your API/service function (adjust the path as needed)
+//Import your API/service function (adjust the path as needed)
 import { addCustomer } from "../services/CustomerService";
 
 function AddCustomer() {
@@ -20,12 +20,12 @@ function AddCustomer() {
     e.preventDefault();
 
     try {
-      await addCustomer(customer); // ✅ Call API function, not component
-      setMessage("✅ Customer added successfully!");
+      await addCustomer(customer); //Call API function, not component
+      setMessage("Customer added successfully!");
       setCustomer({ name: "", email: "", phone: "", company: "" }); // reset form
     } catch (error) {
       console.error("Error adding customer:", error);
-      setMessage("❌ Failed to add customer.");
+      setMessage(" Failed to add customer.");
     }
   };
 

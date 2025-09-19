@@ -21,7 +21,7 @@ function EditUser() {
       .then((response) => setUser(response.data))
       .catch((error) => {
         console.error("Error fetching user:", error);
-        setMessage("❌ Failed to fetch user details.");
+        setMessage("Failed to fetch user details.");
       });
   }, [id]);
 
@@ -34,12 +34,12 @@ function EditUser() {
 
     updateUser(id, user)
       .then(() => {
-        setMessage("✅ User updated successfully!");
+        setMessage("User updated successfully!");
         setTimeout(() => navigate("/users"), 1500); // Redirect back to manage users
       })
       .catch((error) => {
         console.error("Error updating user:", error);
-        setMessage("❌ Failed to update user.");
+        setMessage("Failed to update user.");
       });
   };
 
@@ -108,7 +108,7 @@ function EditUser() {
             </div>
 
             <button type="submit" className="btn btn-primary w-100">
-              💾 Save Changes
+              Save Changes
             </button>
           </form>
         </div>

@@ -1,4 +1,4 @@
-// src/services/LeadService.js
+
 import API from "../api/axios";
 
 export const addLead = (lead) => {

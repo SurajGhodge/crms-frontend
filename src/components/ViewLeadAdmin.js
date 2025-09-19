@@ -16,14 +16,14 @@ function ViewLeadAdmin() {
   const fetchLeads = () => {
     getAllLeads()
       .then((response) => setLeads(response.data))
-      .catch((error) => console.error("❌ Error fetching leads:", error));
+      .catch((error) => console.error("Error fetching leads:", error));
   };
 
   const handleDelete = (id) => {
     if (window.confirm("Are you sure you want to delete this lead?")) {
       deleteLead(id)
         .then(() => fetchLeads())
-        .catch((error) => console.error("❌ Error deleting lead:", error));
+        .catch((error) => console.error("Error deleting lead:", error));
     }
   };
 
@@ -68,13 +68,13 @@ function ViewLeadAdmin() {
                       className="btn btn-primary btn-sm me-2"
                       onClick={() => navigate(`/leads/edit/${lead.id}`)}
                     >
-                      ✏️ Edit
+                     <i class="bi bi-pen-fill "></i>  Edit
                     </button>
                     <button
                       className="btn btn-danger btn-sm"
                       onClick={() => handleDelete(lead.id)}
                     >
-                      🗑️ Delete
+                    <i class="bi bi-trash3-fill"></i>   Delete
                     </button>
                   </td>
                 </tr>
